@@ -1,0 +1,12 @@
+Component,Specification,Typical Cost (USD)
+Current Transformer (CT),"100/1A, Class 1, 5VA",50-200
+Rogowski Coil,"1000A max, 100mV/1000A",300-800
+Voltage Transformer (VT),"400V/110V, Class 3P",100-300
+Residual Current Toroid,"0-10A residual, 50mA threshold",150-400
+HF Arc Sensor,2-100kHz bandwidth,200-500
+ADC (Per Channel),"16-bit, 100kS/s, isolated",20-50
+DSP/MCU,"32-bit ARM, 100MHz+",50-150
+Communication Module,Ethernet/CAN/Modbus,30-100
+SSR Driver,"5-15V gate drive, isolated",25-75
+Contactor Driver,"24VDC coil, 10A contacts",100-300
+Time Sync (GPS/PTP),±1μs accuracy (GPS),200-500

@@ -1,0 +1,13 @@
+Function,Primary Detection Method,Typical Response Time (ms),Sampling Rate Required (kS/s),Key Challenges
+Instantaneous Overcurrent (50),Current magnitude threshold,<10,2-5,Inrush discrimination
+Time Inverse Overcurrent (51),I²t curves (IEC/ANSI),100-3000,2-5,Coordination grading
+Residual Current (67N),Vectorial sum ∑(Ia+Ib+Ic),40-300,2-5,DC leakage immunity
+Arc Fault Detection (AFCI),HF spectral analysis + ML,<50,20-40,False positive reduction
+Line Break Detection,Negative sequence rise + impedance step,100-500,5-10,Distinguishing from faults
+Voltage Protection (27/59),Voltage magnitude monitoring,1000-3000,2-5,Brownout ride-through
+Frequency Protection (81),Frequency/ROCOF measurement,100-1000,2-5,System stability
+Negative Sequence (46),Negative sequence current I₂,100-1000,2-5,Load imbalance vs fault
+Phase Loss/Imbalance (47),Phase sequence analysis,100-1000,2-5,Single phasing detection
+Thermal Overload (49),I²t thermal model,1000-10000,1-2,Cable/ambient temperature
+Auto-Reclose (79),Configurable reclose cycles,N/A (cycles),2-5,Cold load pickup
+Zone Selective Interlocking (ZSI),Inter-device communication,50-100,Digital comm,Communication latency

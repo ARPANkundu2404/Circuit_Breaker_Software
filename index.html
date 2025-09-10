@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electrical Protection System Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/date-fns@2.29.3/index.min.js"></script>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="login-container">
+        <div class="login-card card">
+            <div class="login-header">
+                <h1>Electrical Protection System</h1>
+                <p>Industrial Control Dashboard</p>
+            </div>
+            <form id="login-form" class="login-form">
+                <div class="form-group">
+                    <label for="username" class="form-label">Username</label>
+                    <input type="text" id="username" class="form-control" value="operator1" required>
+                </div>
+                <div class="form-group">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" id="password" class="form-control" value="password" required>
+                </div>
+                <button type="submit" class="btn btn--primary btn--full-width">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="main-app" class="main-app hidden">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <h1 class="app-title">Electrical Protection System</h1>
+                <div class="system-status">
+                    <span class="status status--success">COMM: OK</span>
+                    <span class="status status--success">TIME: SYNC</span>
+                    <span class="status-indicator">
+                        <span class="status-label">CPU:</span>
+                        <span id="cpu-usage">42%</span>
+                    </span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="current-time" id="current-time"></div>
+                <div class="user-info">
+                    <span id="username-display">operator1</span>
+                    <button class="btn btn--secondary btn--sm" id="logout-btn">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="app-nav">
+            <button class="nav-item active" data-section="overview">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-text">Overview</span>
+            </button>
+            <button class="nav-item" data-section="feeder-control">
+                <span class="nav-icon">⚡</span>
+                <span class="nav-text">Feeder Control</span>
+            </button>
+            <button class="nav-item" data-section="protection-settings">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-text">Protection Settings</span>
+            </button>
+            <button class="nav-item" data-section="events-alarms">
+                <span class="nav-icon">🚨</span>
+                <span class="nav-text">Events & Alarms</span>
+            </button>
+            <button class="nav-item" data-section="waveforms">
+                <span class="nav-icon">📈</span>
+                <span class="nav-text">Waveforms</span>
+            </button>
+            <button class="nav-item" data-section="analytics">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text">Analytics</span>
+            </button>
+            <button class="nav-item" data-section="system-health">
+                <span class="nav-icon">💚</span>
+                <span class="nav-text">System Health</span>
+            </button>
+            <button class="nav-item" data-section="user-management">
+                <span class="nav-icon">👥</span>
+                <span class="nav-text">User Management</span>
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="app-main">
+            <!-- Overview Dashboard -->
+            <section id="overview" class="content-section active">
+                <div class="section-header">
+                    <h2>System Overview</h2>
+                    <div class="emergency-controls">
+                        <button class="btn btn--lg emergency-stop" id="emergency-stop">🛑 EMERGENCY STOP</button>
+                    </div>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <div class="dashboard-card card">
+                        <div class="card__body">
+                            <h3>System Status</h3>
+                            <div class="status-grid">
+                                <div class="status-item">
+                                    <span class="status-label">Total Feeders</span>
+                                    <span class="status-value" id="total-feeders">10</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Online</span>
+                                    <span class="status-value online" id="online-feeders">8</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Tripped</span>
+                                    <span class="status-value tripped" id="tripped-feeders">1</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Total Load</span>
+                                    <span class="status-value" id="total-load">5247.3 kW</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card card">
+                        <div class="card__body">
+                            <h3>Active Alarms</h3>
+                            <div class="alarm-list" id="active-alarms">
+                                <div class="alarm-item critical">
+                                    <span class="alarm-time">08:47:23</span>
+                                    <span class="alarm-feeder">F03</span>
+                                    <span class="alarm-text">Instantaneous overcurrent trip</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card card chart-container">
+                        <div class="card__body">
+                            <h3>System Load Trend</h3>
+                            <div style="position: relative; height: 200px;">
+                                <canvas id="load-trend-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card card feeder-mimic">
+                        <div class="card__body">
+                            <h3>Feeder Status</h3>
+                            <div class="mimic-diagram" id="mimic-diagram">
+                                <!-- Feeder indicators will be generated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Feeder Control -->
+            <section id="feeder-control" class="content-section">
+                <div class="section-header">
+                    <h2>Feeder Control</h2>
+                    <select class="form-control feeder-selector" id="feeder-selector">
+                        <option value="F01">Feeder F01</option>
+                        <option value="F02">Feeder F02</option>
+                        <option value="F03">Feeder F03</option>
+                    </select>
+                </div>
+
+                <div class="feeder-control-grid">
+                    <div class="measurements-panel card">
+                        <div class="card__body">
+                            <h3>Real-time Measurements</h3>
+                            <div class="measurements-grid">
+                                <div class="measurement-group">
+                                    <h4>Voltages (V)</h4>
+                                    <div class="measurement-values">
+                                        <div class="measurement-item">
+                                            <span class="phase">Va:</span>
+                                            <span class="value" id="va-value">230.5</span>
+                                        </div>
+                                        <div class="measurement-item">
+                                            <span class="phase">Vb:</span>
+                                            <span class="value" id="vb-value">229.8</span>
+                                        </div>
+                                        <div class="measurement-item">
+                                            <span class="phase">Vc:</span>
+                                            <span class="value" id="vc-value">231.2</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="measurement-group">
+                                    <h4>Currents (A)</h4>
+                                    <div class="measurement-values">
+                                        <div class="measurement-item">
+                                            <span class="phase">Ia:</span>
+                                            <span class="value" id="ia-value">245.3</span>
+                                        </div>
+                                        <div class="measurement-item">
+                                            <span class="phase">Ib:</span>
+                                            <span class="value" id="ib-value">248.7</span>
+                                        </div>
+                                        <div class="measurement-item">
+                                            <span class="phase">Ic:</span>
+                                            <span class="value" id="ic-value">242.1</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="measurement-group">
+                                    <h4>Power</h4>
+                                    <div class="measurement-values">
+                                        <div class="measurement-item">
+                                            <span class="phase">P:</span>
+                                            <span class="value" id="p-value">456.7 kW</span>
+                                        </div>
+                                        <div class="measurement-item">
+                                            <span class="phase">Q:</span>
+                                            <span class="value" id="q-value">123.4 kVAr</span>
+                                        </div>
+                                        <div class="measurement-item">
+                                            <span class="phase">PF:</span>
+                                            <span class="value" id="pf-value">0.967</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="control-panel card">
+                        <div class="card__body">
+                            <h3>Feeder Control</h3>
+                            <div class="control-buttons">
+                                <button class="btn btn--lg control-btn trip-btn" id="trip-btn">TRIP</button>
+                                <button class="btn btn--lg control-btn close-btn" id="close-btn">CLOSE</button>
+                            </div>
+                            <div class="feeder-status">
+                                <div class="status-indicator-large">
+                                    <span class="status-label">Status:</span>
+                                    <span class="status-badge" id="feeder-status">ONLINE</span>
+                                </div>
+                            </div>
+                            <div class="protection-status">
+                                <h4>Protection Status</h4>
+                                <div class="protection-indicators">
+                                    <span class="protection-indicator active">OC: OK</span>
+                                    <span class="protection-indicator active">RCD: OK</span>
+                                    <span class="protection-indicator active">AFCI: OK</span>
+                                    <span class="protection-indicator active">LINE: OK</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="trends-panel card chart-container">
+                        <div class="card__body">
+                            <h3>Feeder Trends</h3>
+                            <div style="position: relative; height: 250px;">
+                                <canvas id="feeder-trend-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Protection Settings -->
+            <section id="protection-settings" class="content-section">
+                <div class="section-header">
+                    <h2>Protection Settings</h2>
+                    <div class="settings-actions">
+                        <button class="btn btn--secondary" id="save-settings">Save Settings</button>
+                        <button class="btn btn--outline" id="backup-settings">Backup</button>
+                    </div>
+                </div>
+
+                <div class="settings-tabs">
+                    <button class="settings-tab active" data-tab="overcurrent">Overcurrent (50/51)</button>
+                    <button class="settings-tab" data-tab="residual">Residual Current (67N)</button>
+                    <button class="settings-tab" data-tab="arc-fault">Arc Fault (AFCI)</button>
+                    <button class="settings-tab" data-tab="voltage">Voltage Protection</button>
+                </div>
+
+                <div class="settings-content">
+                    <div class="settings-panel active" id="overcurrent-settings">
+                        <div class="settings-grid">
+                            <div class="setting-group">
+                                <label class="form-label">Instantaneous Pickup (A)</label>
+                                <input type="number" class="form-control" value="800" id="oc-inst-pickup">
+                            </div>
+                            <div class="setting-group">
+                                <label class="form-label">Time Pickup (A)</label>
+                                <input type="number" class="form-control" value="400" id="oc-time-pickup">
+                            </div>
+                            <div class="setting-group">
+                                <label class="form-label">Time Delay (s)</label>
+                                <input type="number" class="form-control" value="0.1" step="0.01" id="oc-time-delay">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-panel" id="residual-settings">
+                        <div class="settings-grid">
+                            <div class="setting-group">
+                                <label class="form-label">RCD Pickup (mA)</label>
+                                <input type="number" class="form-control" value="30" id="rcd-pickup">
+                            </div>
+                            <div class="setting-group">
+                                <label class="form-label">RCD Delay (s)</label>
+                                <input type="number" class="form-control" value="0.3" step="0.01" id="rcd-delay">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-panel" id="arc-fault-settings">
+                        <div class="settings-grid">
+                            <div class="setting-group">
+                                <label class="form-label">AFCI Enable</label>
+                                <select class="form-control" id="afci-enable">
+                                    <option value="true">Enabled</option>
+                                    <option value="false">Disabled</option>
+                                </select>
+                            </div>
+                            <div class="setting-group">
+                                <label class="form-label">Sensitivity Threshold</label>
+                                <input type="number" class="form-control" value="0.15" step="0.01" id="afci-threshold">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-panel" id="voltage-settings">
+                        <div class="settings-grid">
+                            <div class="setting-group">
+                                <label class="form-label">Overvoltage Threshold (%)</label>
+                                <input type="number" class="form-control" value="110" id="overvoltage-threshold">
+                            </div>
+                            <div class="setting-group">
+                                <label class="form-label">Undervoltage Threshold (%)</label>
+                                <input type="number" class="form-control" value="85" id="undervoltage-threshold">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Events & Alarms -->
+            <section id="events-alarms" class="content-section">
+                <div class="section-header">
+                    <h2>Events & Alarms</h2>
+                    <div class="event-filters">
+                        <select class="form-control" id="event-filter">
+                            <option value="all">All Events</option>
+                            <option value="alarms">Alarms Only</option>
+                            <option value="trips">Trips Only</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="events-table-container">
+                    <table class="events-table">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Feeder</th>
+                                <th>Type</th>
+                                <th>Severity</th>
+                                <th>Description</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="events-table-body">
+                            <!-- Events will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Waveforms -->
+            <section id="waveforms" class="content-section">
+                <div class="section-header">
+                    <h2>Waveform Analysis</h2>
+                    <div class="waveform-controls">
+                        <button class="btn btn--secondary" id="capture-waveform">Capture</button>
+                        <select class="form-control" id="waveform-feeder">
+                            <option value="F01">Feeder F01</option>
+                            <option value="F02">Feeder F02</option>
+                            <option value="F03">Feeder F03</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="waveform-grid">
+                    <div class="waveform-panel card chart-container">
+                        <div class="card__body">
+                            <h3>Voltage Waveforms</h3>
+                            <div style="position: relative; height: 300px;">
+                                <canvas id="voltage-waveform"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="waveform-panel card chart-container">
+                        <div class="card__body">
+                            <h3>Current Waveforms</h3>
+                            <div style="position: relative; height: 300px;">
+                                <canvas id="current-waveform"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analytics -->
+            <section id="analytics" class="content-section">
+                <div class="section-header">
+                    <h2>System Analytics</h2>
+                    <div class="analytics-controls">
+                        <input type="date" class="form-control" id="analytics-date">
+                        <button class="btn btn--secondary" id="generate-report">Generate Report</button>
+                    </div>
+                </div>
+
+                <div class="analytics-grid">
+                    <div class="analytics-card card chart-container">
+                        <div class="card__body">
+                            <h3>Load Duration Curve</h3>
+                            <div style="position: relative; height: 250px;">
+                                <canvas id="load-duration-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="analytics-card card chart-container">
+                        <div class="card__body">
+                            <h3>Protection Operations</h3>
+                            <div style="position: relative; height: 250px;">
+                                <canvas id="protection-stats-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- System Health -->
+            <section id="system-health" class="content-section">
+                <div class="section-header">
+                    <h2>System Health</h2>
+                </div>
+
+                <div class="health-grid">
+                    <div class="health-card card">
+                        <div class="card__body">
+                            <h3>Communication Status</h3>
+                            <div class="comm-status">
+                                <div class="comm-item">
+                                    <span class="comm-device">Main Controller</span>
+                                    <span class="status status--success">CONNECTED</span>
+                                </div>
+                                <div class="comm-item">
+                                    <span class="comm-device">Feeder Units</span>
+                                    <span class="status status--success">8/10 ONLINE</span>
+                                </div>
+                                <div class="comm-item">
+                                    <span class="comm-device">HMI Network</span>
+                                    <span class="status status--success">HEALTHY</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="health-card card">
+                        <div class="card__body">
+                            <h3>System Resources</h3>
+                            <div class="resource-meters">
+                                <div class="resource-item">
+                                    <span class="resource-label">CPU Usage</span>
+                                    <div class="resource-bar">
+                                        <div class="resource-fill" style="width: 42%"></div>
+                                    </div>
+                                    <span class="resource-value">42%</span>
+                                </div>
+                                <div class="resource-item">
+                                    <span class="resource-label">Memory</span>
+                                    <div class="resource-bar">
+                                        <div class="resource-fill" style="width: 38%"></div>
+                                    </div>
+                                    <span class="resource-value">38%</span>
+                                </div>
+                                <div class="resource-item">
+                                    <span class="resource-label">Disk</span>
+                                    <div class="resource-bar">
+                                        <div class="resource-fill" style="width: 29%"></div>
+                                    </div>
+                                    <span class="resource-value">29%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- User Management -->
+            <section id="user-management" class="content-section">
+                <div class="section-header">
+                    <h2>User Management</h2>
+                    <button class="btn btn--primary" id="add-user">Add User</button>
+                </div>
+
+                <div class="users-table-container">
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th>Username</th>
+                                <th>Role</th>
+                                <th>Last Login</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>operator1</td>
+                                <td>OPERATOR</td>
+                                <td>2025-09-06 09:00:00</td>
+                                <td><span class="status status--success">ACTIVE</span></td>
+                                <td>
+                                    <button class="btn btn--sm btn--outline">Edit</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>engineer2</td>
+                                <td>ENGINEER</td>
+                                <td>2025-09-05 16:30:00</td>
+                                <td><span class="status status--success">ACTIVE</span></td>
+                                <td>
+                                    <button class="btn btn--sm btn--outline">Edit</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmation-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Confirm Action</h3>
+            </div>
+            <div class="modal-body">
+                <p id="modal-message">Are you sure you want to perform this action?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn--secondary" id="modal-cancel">Cancel</button>
+                <button class="btn btn--primary" id="modal-confirm">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+Parameter,Default Value,Range,IEC Standard
+Instantaneous OC Pickup (A),800,100-2000,IEC 60947-2
+Time OC Pickup (A),400,50-1000,IEC 60947-2
+Residual Current Threshold (mA),30,10-10000,IEC 61008-1
+AFCI HF Energy Threshold,0.15,0.05-1.0,IEC 62606
+AFCI Crest Factor Threshold,2.0,1.5-5.0,IEC 62606
+Line Break I2/I1 Ratio,0.2,0.05-0.5,IEEE C37.2
+Overvoltage Threshold (%),110,105-120,IEC 60364-4-44
+Undervoltage Threshold (%),85,70-95,IEC 60364-4-44
+Frequency High Limit (Hz),52.0,50.5-65.0,IEC 60364-4-44
+Frequency Low Limit (Hz),47.0,40.0-49.5,IEC 60364-4-44
+Auto-Reclose Dead Time (s),1.0,0.1-300,IEC 60364-5-53
+ZSI Blocking Time (ms),50,20-200,IEC 60947-2
